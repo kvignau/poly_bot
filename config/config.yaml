@@ -1,0 +1,78 @@
+# PolyBot Configuration
+# ---------------------
+
+# Bankroll
+bankroll:
+  initial: 500.0
+  bet_amount: 10.0
+  max_concurrent_bets: 30
+  # Pas de limite de paris par jour
+
+# Marchés ciblés
+markets:
+  # tag_id Polymarket : 100265 = géopolitique, 2 = politique
+  tag_ids:
+    - 100265
+    - 2
+  # Fenêtre de résolution : 1 jour à 3 mois
+  min_resolution_days: 1
+  max_resolution_days: 90
+  # Liquidité minimum pour éviter les marchés illiquides
+  min_liquidity: 500
+
+# Prédiction
+prediction:
+  # Seuil de confiance minimum pour parier (1-10)
+  confidence_threshold: 7
+  # Modèle Claude à utiliser via CLI
+  claude_model: "sonnet"
+
+# GDELT
+gdelt:
+  base_url: "https://api.gdeltproject.org/api/v2/doc/doc"
+  max_articles_per_market: 10
+
+# Polymarket API
+polymarket:
+  gamma_url: "https://gamma-api.polymarket.com"
+
+# Email
+email:
+  enabled: true
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender: "kvignau@gmail.com"
+  recipient: "kvignau@gmail.com"
+  # Le mot de passe d'application Gmail sera dans une variable d'environnement
+  # POLYBOT_GMAIL_APP_PASSWORD
+
+# NewsAPI (optionnel - ajoute une 2ème source d'actualités)
+# Clé gratuite sur https://newsapi.org/register
+# Variable d'env : POLYBOT_NEWSAPI_KEY
+newsapi:
+  enabled: true
+  max_articles_per_market: 5
+
+# Metaculus (pas de clé requise - API publique)
+metaculus:
+  enabled: true
+  max_similar_questions: 3
+
+# Telegram (optionnel - notifications)
+# 1. Créer un bot : parler à @BotFather sur Telegram → /newbot
+# 2. Récupérer le token du bot
+# 3. Obtenir ton chat_id : parler à @userinfobot
+# Variables d'env : POLYBOT_TELEGRAM_TOKEN, POLYBOT_TELEGRAM_CHAT_ID
+telegram:
+  enabled: true
+
+# Scheduling
+schedule:
+  hour: 2
+  minute: 0
+
+# Logging
+logging:
+  level: "INFO"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
